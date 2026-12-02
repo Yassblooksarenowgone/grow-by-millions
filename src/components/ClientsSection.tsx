@@ -413,7 +413,7 @@ export function ClientsSection({
                     : 'Pause client logo marquee'
                 }
                 title={isManuallyPaused ? 'Play' : 'Pause'}
-                className="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full text-black/45 hover:text-black focus-visible:outline-2 focus-visible:outline-black cursor-pointer"
+                className="shrink-0 inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full text-black/55 hover:text-black focus-visible:outline-2 focus-visible:outline-black cursor-pointer"
               >
                 {isManuallyPaused ? (
                   <svg

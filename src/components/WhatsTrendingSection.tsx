@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   WHATS_TRENDING_CONFIG,
   type TrendingIllustrationKey,
@@ -115,6 +115,25 @@ export function WhatsTrendingSection({
     );
   };
 
+  const touchStartXRef = useRef<number | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartXRef.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartXRef.current === null) return;
+    const diff = e.changedTouches[0].clientX - touchStartXRef.current;
+    touchStartXRef.current = null;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0 && canSlideLeft) {
+        slideBy(-1);
+      } else if (diff < 0 && canSlideRight) {
+        slideBy(1);
+      }
+    }
+  };
+
   const handleTrackKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
@@ -147,13 +166,16 @@ export function WhatsTrendingSection({
           </p>
         </div>
 
-        <div className="relative flex items-center gap-2 sm:gap-3">
+        <div className="relative w-full max-w-[350px] sm:max-w-none mx-auto lg:flex lg:items-center lg:gap-3">
           <button
             type="button"
-            onClick={() => slideBy(-1)}
+            onClick={(e) => {
+              e.stopPropagation();
+              slideBy(-1);
+            }}
             disabled={!canSlideLeft}
             aria-label="Previous blogs"
-            className="shrink-0 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border border-black/15 text-black inline-flex items-center justify-center shadow-md transition-colors duration-200 hover:bg-black hover:text-[#F7BC76] disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+            className="absolute left-1 top-1/2 -translate-y-1/2 z-20 lg:static lg:top-auto lg:translate-y-0 shrink-0 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/95 backdrop-blur-sm lg:bg-white border border-black/15 text-black inline-flex items-center justify-center shadow-lg lg:shadow-md transition-colors duration-200 hover:bg-black hover:text-[#F7BC76] disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
           >
             <svg
               width="17"
@@ -177,7 +199,9 @@ export function WhatsTrendingSection({
             role="region"
             aria-label="What's Trending articles slider. Use left and right arrow keys to explore blogs."
             onKeyDown={handleTrackKeyDown}
-            className="flex-1 min-w-0 overflow-hidden px-4 sm:px-6 py-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-2xl"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="w-full max-w-[350px] sm:max-w-none mx-auto lg:flex-1 min-w-0 overflow-hidden px-0 sm:px-4 lg:px-6 py-5 sm:py-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-2xl"
           >
             <div
               className="flex items-start gap-5 transition-transform duration-300 ease-out"
@@ -238,7 +262,7 @@ export function WhatsTrendingSection({
                     </div>
 
                     <div className="p-4 flex flex-col">
-                      <p className="font-sans text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#8A4B00] mb-1">
+                      <p className="font-sans text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#8A4B00] mb-1">
                         {post.topic}
                       </p>
                       <h3 className="font-sans text-[15.5px] sm:text-[16.5px] leading-[1.22] tracking-tight font-bold text-black mb-1">
@@ -270,15 +294,18 @@ export function WhatsTrendingSection({
 
           <button
             type="button"
-            onClick={() => slideBy(1)}
+            onClick={(e) => {
+              e.stopPropagation();
+              slideBy(1);
+            }}
             disabled={!canSlideRight}
             aria-label={moreLabel}
-            className="shrink-0 z-20 inline-flex items-center gap-1.5 rounded-full bg-white border border-black/15 px-3 sm:px-3.5 py-2 font-sans text-[12px] sm:text-[13px] font-bold text-black shadow-md whitespace-nowrap transition-colors duration-200 hover:bg-black hover:text-[#F7BC76] disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+            className="absolute right-1 top-1/2 -translate-y-1/2 z-20 lg:static lg:top-auto lg:translate-y-0 shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-white/95 backdrop-blur-sm lg:bg-white border border-black/15 w-11 h-11 min-w-[44px] min-h-[44px] sm:w-auto sm:px-3.5 sm:py-2.5 font-sans text-[12px] sm:text-[13px] font-bold text-black shadow-lg lg:shadow-md whitespace-nowrap transition-colors duration-200 hover:bg-black hover:text-[#F7BC76] disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
           >
-            <span>{moreLabel}</span>
+            <span className="hidden sm:inline">{moreLabel}</span>
             <svg
-              width="15"
-              height="15"
+              width="17"
+              height="17"
               viewBox="0 0 20 20"
               fill="none"
               aria-hidden="true"
