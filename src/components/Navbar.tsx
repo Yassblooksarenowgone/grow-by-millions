@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { HEADER_CONFIG } from '../config/headerConfig';
+import { getAssetUrl } from '../utils/assets';
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -30,7 +31,7 @@ export function Navbar() {
         >
           {brand.logoUrl ? (
             <img
-              src={brand.logoUrl}
+              src={getAssetUrl(brand.logoUrl)}
               alt={brand.logoAlt}
               className="h-9 sm:h-11 md:h-12 w-auto object-contain"
             />

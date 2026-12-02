@@ -3,6 +3,7 @@ import {
   SERVICES_SECTION_CONFIG,
   type ServicesSectionConfig,
 } from '../config/servicesSectionConfig';
+import { getAssetUrl } from '../utils/assets';
 
 export function ServicesSection({
   config = SERVICES_SECTION_CONFIG,
@@ -147,7 +148,7 @@ export function ServicesSection({
               <div className="space-y-4 sm:space-y-5">
                 <div className="w-full rounded-[14px] overflow-hidden border border-black/10 aspect-video bg-[#F7BC76]">
                   <img
-                    src={activeService.imageUrl}
+                    src={getAssetUrl(activeService.imageUrl)}
                     alt={activeService.imageAlt}
                     className="w-full h-full object-contain block select-none"
                   />

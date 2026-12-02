@@ -4,6 +4,7 @@ import {
   type TrendingIllustrationKey,
   type WhatsTrendingConfig,
 } from '../config/whatsTrendingConfig';
+import { getAssetUrl } from '../utils/assets';
 
 function getVisibleCount(): 1 | 2 | 3 {
   if (typeof window === 'undefined') return 3;
@@ -224,7 +225,7 @@ export function WhatsTrendingSection({
                     <div className="w-full shrink-0 border-b border-black/10 overflow-hidden rounded-t-[17px] aspect-video bg-[#F7BC76]">
                       {post.imageUrl ? (
                         <img
-                          src={post.imageUrl}
+                          src={getAssetUrl(post.imageUrl)}
                           alt={post.imageAlt}
                           className="w-full h-full object-contain block select-none"
                         />

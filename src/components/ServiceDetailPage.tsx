@@ -3,6 +3,7 @@ import {
   SERVICES_SECTION_CONFIG,
   type ServiceListItem,
 } from '../config/servicesSectionConfig';
+import { getAssetUrl } from '../utils/assets';
 import { FooterSection } from './FooterSection';
 import { Navbar } from './Navbar';
 import { WhatsAppButton } from './WhatsAppButton';
@@ -82,7 +83,7 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
             {/* Featured Image */}
             <div className="w-full rounded-[18px] overflow-hidden border border-black/10 aspect-video bg-[#F7BC76]">
               <img
-                src={service.imageUrl}
+                src={getAssetUrl(service.imageUrl)}
                 alt={service.imageAlt}
                 className="w-full h-full object-contain block select-none"
               />

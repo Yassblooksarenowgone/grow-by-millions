@@ -10,6 +10,7 @@ import {
   type MarqueeSpeedPreset,
   type SectionHeightPreset,
 } from '../config/clientsSectionConfig';
+import { getAssetUrl } from '../utils/assets';
 
 const SECTION_HEIGHT_CLASSES: Record<SectionHeightPreset, string> = {
   compact: '',
@@ -155,7 +156,7 @@ function ClientLogoSlot({
 }) {
   const content = item.logoUrl ? (
     <img
-      src={item.logoUrl}
+      src={getAssetUrl(item.logoUrl)}
       alt={decorative ? '' : item.alt}
       className={`${LOGO_IMAGE_SIZE_CLASSES[logoSize]} w-auto object-contain opacity-85`}
     />
@@ -325,7 +326,7 @@ export function ClientsSection({
       <div className={`${IMAGE_SCALE_CLASSES[media.imageScale]} mx-auto`}>
         <div className="overflow-hidden">
           <img
-            src={media.imageUrl}
+            src={getAssetUrl(media.imageUrl)}
             alt={media.alt}
             width={1672}
             height={941}

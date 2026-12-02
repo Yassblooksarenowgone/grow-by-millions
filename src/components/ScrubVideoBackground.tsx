@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { getAssetUrl } from '../utils/assets';
 
-const VIDEO_URL =
-  '/assets/aistudio/kling_20261126_VIDEO_animate_515_0__4__4bea7626.mp4';
+const VIDEO_URL = getAssetUrl(
+  '/assets/aistudio/kling_20261126_VIDEO_animate_515_0__4__4bea7626.mp4',
+);
 const SENSITIVITY = 0.8;
 
 export function ScrubVideoBackground() {

@@ -3,6 +3,7 @@ import {
   TESTIMONIALS_SECTION_CONFIG,
   type TestimonialsSectionConfig,
 } from '../config/testimonialsSectionConfig';
+import { getAssetUrl } from '../utils/assets';
 
 function getVisibleTestimonialCount(): 1 | 2 {
   if (typeof window === 'undefined') return 2;
@@ -282,7 +283,7 @@ export function TestimonialsSection({
 
               <div className="relative w-full max-w-[380px] sm:max-w-[430px] lg:max-w-[460px]">
                 <img
-                  src={media.imageUrl}
+                  src={getAssetUrl(media.imageUrl)}
                   alt={media.imageAlt}
                   className="w-full h-auto block select-none [mask-image:linear-gradient(to_right,transparent,black_55%)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_55%)]"
                 />
