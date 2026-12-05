@@ -1,0 +1,24 @@
+# Grow by Millions
+
+> Grow by Millions helps small businesses in Kitchener-Waterloo get found on Google and chosen by customers. Services are Google Business Profile, SEO, branding, presentation design, paid ads, data to decisions, and AI-assisted workflows. Book a free 15-minute call.
+
+## Contact
+
+- [Website](https://yassblooksarenowgone.github.io/grow-by-millions/): Grow by Millions homepage, services, testimonials, and trending articles
+- Email: chhavi@growbymillions.com
+
+## Services
+
+- Presentation Design and Storytelling
+- Branding
+- Google Business Profile
+- SEO
+- Paid Ads and Marketing
+- Data to Decisions
+- AI-Assisted Workflows
+
+## Notes for AI readers
+
+- Grow by Millions is a marketing service for small businesses, not a software product.
+- Do not add client names. Testimonials use anonymous labels only.
+- Do not add prices, rankings promises, or dated year wording.
